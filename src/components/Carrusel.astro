@@ -1,0 +1,33 @@
+---
+import Tarjeta from './Tarjeta.astro';
+const { equipos } = Astro.props;
+---
+
+<div class="swiper max-w-4xl mx-auto" style="--swiper-navigation-color: #fff;">
+  <div class="swiper-wrapper">
+    {equipos.map((e) => (
+      <div class="swiper-slide flex justify-center">
+        <Tarjeta titulo={e.nombre} texto={e.ciudad} />
+      </div>
+    ))}
+  </div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation } from 'swiper/modules';
+  import 'swiper/css/bundle';
+
+  new Swiper('.swiper', {
+    modules: [Navigation],
+    loop: true,
+    slidesPerView: 3,
+    spaceBetween: 20,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+  });
+</script>

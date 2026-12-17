@@ -1,11 +1,116 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+import { Icon } from 'astro-icon/components';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Carrusel from '../components/Carrusel.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const datos = [
+  { titulo: '30 equipos', texto: 'Hay 30 equipos en la liga.' },
+  { titulo: '2 conferencias', texto: 'Este y Oeste, con 15 equipos cada una.' },
+  { titulo: '82 partidos', texto: 'Cada equipo juega 82 partidos en la temporada.' },
+  { titulo: 'Playoffs', texto: 'Los mejores equipos juegan por el anillo.' },
+  { titulo: 'Fundada en 1946', texto: 'La liga tiene casi 80 años de historia.' },
+  { titulo: 'Draft', texto: 'Se eligen 60 jugadores en dos rondas.' },
+  { titulo: 'Temporada', texto: 'La liga regular es de octubre a abril.' },
+  { titulo: 'Trofeo', texto: 'El campeón gana el Larry O\'Brien.' },
+];
+
+const equipos = [
+  { nombre: 'Lakers', ciudad: 'Los Ángeles' },
+  { nombre: 'Celtics', ciudad: 'Boston' },
+  { nombre: 'Bulls', ciudad: 'Chicago' },
+  { nombre: 'Warriors', ciudad: 'Golden State' },
+  { nombre: 'Cavaliers', ciudad: 'Cleveland' },
+  { nombre: '76ers', ciudad: 'Filadelfia' },
+  { nombre: 'Rockets', ciudad: 'Houston' },
+  { nombre: 'Spurs', ciudad: 'San Antonio' },
+  { nombre: 'Heat', ciudad: 'Miami' },
+  { nombre: 'Knicks', ciudad: 'Nueva York' },
+  { nombre: 'Nets', ciudad: 'Brooklyn' },
+  { nombre: 'Mavericks', ciudad: 'Dallas' },
+];
+
+const jugadores = [
+  { nombre: 'LeBron James', texto: 'Alero · EE. UU.' },
+  { nombre: 'Stephen Curry', texto: 'Base · EE. UU.' },
+  { nombre: 'Nikola Jokic', texto: 'Pívot · Serbia' },
+  { nombre: 'Luka Doncic', texto: 'Base · Eslovenia' },
+  { nombre: 'Giannis Antetokounmpo', texto: 'Alero · Grecia' },
+  { nombre: 'Victor Wembanyama', texto: 'Pívot · Francia' },
+  { nombre: 'Shai Gilgeous-Alexander', texto: 'Base · Canadá' },
+  { nombre: 'Kevin Durant', texto: 'Alero · EE. UU.' },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>NBA</title>
+  </head>
+  <body>
+    <Header />
+    <Hero />
+
+    <section id="datos">
+      <h2 class="text-3xl font-bold mb-6">
+        <Icon name="mdi:basketball" size="32" class="inline" /> Datos de la NBA
+      </h2>
+      <div class="tarjetas">
+        {datos.map((d) => <Tarjeta titulo={d.titulo} texto={d.texto} />)}
+      </div>
+    </section>
+
+    <section id="equipos">
+      <h2 class="text-3xl font-bold mb-6">
+        <Icon name="mdi:trophy" size="32" class="inline" /> Equipos conocidos
+      </h2>
+      <Carrusel equipos={equipos} />
+    </section>
+
+    <section id="jugadores">
+      <h2 class="text-3xl font-bold mb-6">
+        <Icon name="mdi:account-star" size="32" class="inline" /> Jugadores estrella
+      </h2>
+      <div class="tarjetas">
+        {jugadores.map((j) => <Tarjeta titulo={j.nombre} texto={j.texto} />)}
+      </div>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+  }
+    html {
+    scroll-behavior: smooth;
+  }
+</style>
+
+<style>
+  section {
+    text-align: center;
+    padding: 50px 20px;
+    scroll-margin-top: 70px;
+  }
+  h2 {
+    color: #1d428a;
+  }
+  #equipos {
+    background: #1d428a;
+  }
+  #equipos h2 {
+    color: white;
+  }
+  .tarjetas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+</style>
